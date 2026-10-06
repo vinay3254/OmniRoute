@@ -78,6 +78,7 @@ export const HIDEABLE_SIDEBAR_ITEM_IDS = [
   // Dev Tools
   "translator",
   "playground",
+  "model-compare",
   "search-tools",
   // Agentic Features
   "memory",
