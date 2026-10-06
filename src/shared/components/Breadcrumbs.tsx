@@ -34,6 +34,7 @@ const PATH_LABELS = {
   logger: "logger",
   translator: "translator",
   playground: "playground",
+  "model-compare": "modelCompare",
   add: "add",
   edit: "edit",
   keys: "apiKeys",

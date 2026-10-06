@@ -1,0 +1,1 @@
+- **feat(dashboard):** new "Model compare" page under Dev Tools sends one prompt to up to 8 models/combos and shows the outputs side by side, with the model that actually answered

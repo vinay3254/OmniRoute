@@ -567,6 +567,13 @@ const DEVTOOLS_ITEMS: readonly SidebarItemDefinition[] = [
     icon: "science",
   },
   {
+    id: "model-compare",
+    href: "/dashboard/model-compare",
+    i18nKey: "modelCompare",
+    subtitleKey: "modelCompareSubtitle",
+    icon: "compare_arrows",
+  },
+  {
     id: "search-tools",
     href: "/dashboard/search-tools",
     i18nKey: "searchTools",
