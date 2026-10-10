@@ -1,0 +1,1 @@
+- **fix(usage):** Provider Limits now shows the Gemini 3.8 Flash quota for Antigravity accounts. Google reports it only under the `gemini-3.8-flash-tiered` bucket, which the callable-model filter dropped; a `-tiered` bucket is now kept when its family has a callable tier

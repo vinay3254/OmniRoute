@@ -10,9 +10,24 @@ export function isRecord(value: unknown): value is JsonRecord {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+// Google reports some Flash families' quota only under a technical `<family>-tiered` bucket
+// (e.g. gemini-3.8-flash-tiered) while the callable ids are `<family>-{high,medium,low}`.
+// Keep that bucket when its family is callable, so the family's quota is not hidden.
+function isCallableAntigravityTieredBucket(quotaKey: string): boolean {
+  if (!quotaKey.endsWith("-tiered")) return false;
+  const family = quotaKey.slice(0, -"-tiered".length);
+  return ["high", "medium", "low"].some((tier) =>
+    isUserCallableAntigravityModelId(`${family}-${tier}`)
+  );
+}
+
 export function isUsageQuotaKeyAllowed(provider: string, quotaKey: string): boolean {
   if (quotaKey === "credits" || quotaKey === "models") return true;
-  if (provider === "antigravity") return isUserCallableAntigravityModelId(quotaKey);
+  if (provider === "antigravity") {
+    return (
+      isUserCallableAntigravityModelId(quotaKey) || isCallableAntigravityTieredBucket(quotaKey)
+    );
+  }
   if (provider === "agy") return isDiscoverableAgyModelId(quotaKey);
   return true;
 }
